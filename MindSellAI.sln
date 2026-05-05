@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MindSellAI.Domain", "src\MindSellAI.Domain\MindSellAI.Domain.csproj", "{0B8E5E0F-9210-4B13-A9E7-7638BE5B2C01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MindSellAI.Application", "src\MindSellAI.Application\MindSellAI.Application.csproj", "{78E22442-8599-4078-B55E-96F941F63713}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MindSellAI.Infrastructure", "src\MindSellAI.Infrastructure\MindSellAI.Infrastructure.csproj", "{A55B6DAF-8044-47D3-B2E7-03274F80416D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MindSellAI.Api", "src\MindSellAI.Api\MindSellAI.Api.csproj", "{DD8F51EC-BDE0-4ED6-A715-01E32A960ACD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MindSellAI.Tests", "tests\MindSellAI.Tests\MindSellAI.Tests.csproj", "{5A8B4496-BE8B-49BA-9500-D6C7758ED8E6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0B8E5E0F-9210-4B13-A9E7-7638BE5B2C01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B8E5E0F-9210-4B13-A9E7-7638BE5B2C01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B8E5E0F-9210-4B13-A9E7-7638BE5B2C01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B8E5E0F-9210-4B13-A9E7-7638BE5B2C01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78E22442-8599-4078-B55E-96F941F63713}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78E22442-8599-4078-B55E-96F941F63713}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78E22442-8599-4078-B55E-96F941F63713}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78E22442-8599-4078-B55E-96F941F63713}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A55B6DAF-8044-47D3-B2E7-03274F80416D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A55B6DAF-8044-47D3-B2E7-03274F80416D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A55B6DAF-8044-47D3-B2E7-03274F80416D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A55B6DAF-8044-47D3-B2E7-03274F80416D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD8F51EC-BDE0-4ED6-A715-01E32A960ACD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD8F51EC-BDE0-4ED6-A715-01E32A960ACD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD8F51EC-BDE0-4ED6-A715-01E32A960ACD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD8F51EC-BDE0-4ED6-A715-01E32A960ACD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A8B4496-BE8B-49BA-9500-D6C7758ED8E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A8B4496-BE8B-49BA-9500-D6C7758ED8E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A8B4496-BE8B-49BA-9500-D6C7758ED8E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A8B4496-BE8B-49BA-9500-D6C7758ED8E6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

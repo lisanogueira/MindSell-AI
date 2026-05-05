@@ -1,0 +1,87 @@
+@baseUrl = http://localhost:8080
+@token = paste-jwt-here
+@quizId = paste-quiz-id-here
+@leadId = paste-lead-id-here
+@question1Id = paste-question-1-id-here
+@answerOption1Id = paste-answer-option-1-id-here
+@question2Id = paste-question-2-id-here
+@answerOption2Id = paste-answer-option-2-id-here
+@question3Id = paste-question-3-id-here
+@answerOption3Id = paste-answer-option-3-id-here
+@question4Id = paste-question-4-id-here
+@answerOption4Id = paste-answer-option-4-id-here
+
+### Register admin
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Admin MindSell",
+  "email": "admin@mindsell.ai",
+  "password": "Password1"
+}
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@mindsell.ai",
+  "password": "Password1"
+}
+
+### List quizzes
+GET {{baseUrl}}/api/quizzes
+
+### Create lead
+POST {{baseUrl}}/api/leads
+Content-Type: application/json
+
+{
+  "name": "Helena Costa",
+  "email": "helena@example.com",
+  "phone": "+55 11 99999-9999",
+  "source": "landing-page"
+}
+
+### Submit quiz response
+POST {{baseUrl}}/api/quiz-responses
+Content-Type: application/json
+
+{
+  "leadId": "{{leadId}}",
+  "quizId": "{{quizId}}",
+  "answers": [
+    {
+      "questionId": "{{question1Id}}",
+      "answerOptionId": "{{answerOption1Id}}"
+    },
+    {
+      "questionId": "{{question2Id}}",
+      "answerOptionId": "{{answerOption2Id}}"
+    },
+    {
+      "questionId": "{{question3Id}}",
+      "answerOptionId": "{{answerOption3Id}}"
+    },
+    {
+      "questionId": "{{question4Id}}",
+      "answerOptionId": "{{answerOption4Id}}"
+    }
+  ]
+}
+
+### Analyze lead with AI
+POST {{baseUrl}}/api/ai/analyze/{{leadId}}
+Authorization: Bearer {{token}}
+
+### Get AI analysis
+GET {{baseUrl}}/api/ai/analysis/{{leadId}}
+Authorization: Bearer {{token}}
+
+### Get offer by lead
+GET {{baseUrl}}/api/offers/lead/{{leadId}}
+
+### Dashboard summary
+GET {{baseUrl}}/api/dashboard/summary
+Authorization: Bearer {{token}}

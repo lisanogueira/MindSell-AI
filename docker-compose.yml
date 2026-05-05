@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: mindsellai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mindsellai}
+      POSTGRES_USER: ${POSTGRES_USER:-mindsell}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mindsell_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - mindsellai-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mindsell} -d ${POSTGRES_DB:-mindsellai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: src/MindSellAI.Api/Dockerfile
+    container_name: mindsellai-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-mindsellai};Username=${POSTGRES_USER:-mindsell};Password=${POSTGRES_PASSWORD:-mindsell_dev_password}
+      Database__ApplyMigrationsOnStartup: "true"
+      Seed__ApplyOnStartup: "true"
+      Jwt__Issuer: MindSellAI
+      Jwt__Audience: MindSellAI
+      JWT_SECRET: ${JWT_SECRET:-change-this-super-secret-key-with-at-least-32-characters}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OpenAI__Model: ${OPENAI_MODEL:-gpt-5.4-mini}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mindsellai-postgres-data:
